@@ -1,0 +1,33 @@
+:root {
+  --text: #1f2933;
+  --muted: #52606d;
+  --panel: #ffffff;
+  --bg-soft: #f8fafc;
+  --border: #d6dee8;
+  --action: #0b5fff;
+  --action-text: #ffffff;
+  --chip-bg: #e6f0ff;
+  --chip-text: #003ea8;
+  --error: #b42318;
+  --shadow: 0 20px 45px -30px rgba(17, 35, 56, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: 'IBM Plex Sans', 'Segoe UI', Tahoma, sans-serif;
+  background:
+    radial-gradient(circle at 0% 0%, #fff6e9 0, rgba(255, 246, 233, 0) 45%),
+    radial-gradient(circle at 100% 0%, #e8f1ff 0, rgba(232, 241, 255, 0) 42%),
+    #f3f6fa;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  padding: 1px;
+}

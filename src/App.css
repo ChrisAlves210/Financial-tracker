@@ -1,0 +1,190 @@
+.app-shell {
+  width: min(960px, calc(100% - 2.5rem));
+  margin: 2rem auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0.45rem 0 0;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+.subtitle {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+.summary-grid {
+  margin-top: 1.2rem;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.summary-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem;
+}
+
+.summary-card h2 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.summary-card p {
+  margin: 0.35rem 0 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.summary-card.balance {
+  border-color: color-mix(in srgb, var(--action) 25%, var(--border));
+}
+
+.entry-form {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: 120px 1.5fr 120px 120px 150px 90px;
+  align-items: center;
+}
+
+.entry-form input,
+.entry-form select,
+.entry-form button {
+  font: inherit;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.75rem;
+}
+
+.entry-form button {
+  background: var(--action);
+  color: var(--action-text);
+  border-color: transparent;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-row {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.filter-row button {
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+
+.filter-row button.active {
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  border-color: transparent;
+}
+
+.state-card {
+  margin-top: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.8rem;
+  background: var(--bg-soft);
+}
+
+.state-card.error {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.transaction-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.transaction-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.8rem;
+  background: var(--bg-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.transaction-item h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.transaction-item p {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+}
+
+.transaction-right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.transaction-right button {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  padding: 0.4rem 0.55rem;
+  cursor: pointer;
+}
+
+.income {
+  color: #067647;
+}
+
+.expense {
+  color: #b42318;
+}
+
+@media (max-width: 680px) {
+  .app-shell {
+    width: calc(100% - 1rem);
+    margin: 0.5rem auto;
+    padding: 0.9rem;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .entry-form {
+    grid-template-columns: 1fr;
+  }
+
+  .transaction-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
