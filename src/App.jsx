@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
 import { AnimatePresence, motion as Motion } from 'framer-motion'
 import { useAppStore } from './store/useAppStore'
 
@@ -94,19 +93,6 @@ function formatCurrency(value) {
   }).format(value)
 }
 
-async function fetchUsdEurRate() {
-  const response = await fetch('https://api.frankfurter.app/latest?from=USD&to=EUR')
-  if (!response.ok) {
-    throw new Error('Could not load exchange rate data.')
-  }
-
-  const payload = await response.json()
-  return {
-    rate: payload?.rates?.EUR,
-    date: payload?.date,
-  }
-}
-
 function App() {
   const transactions = useAppStore((state) => state.transactions)
   const activeCategory = useAppStore((state) => state.activeCategory)
@@ -119,16 +105,6 @@ function App() {
     amount: '',
     category: 'food',
     date: new Date().toISOString().slice(0, 10),
-  })
-
-  const {
-    data: exchangeRate,
-    isLoading: isExchangeRateLoading,
-    isError: isExchangeRateError,
-  } = useQuery({
-    queryKey: ['usd-eur-rate'],
-    queryFn: fetchUsdEurRate,
-    staleTime: 1000 * 60 * 30,
   })
 
   const filteredTransactions = useMemo(() => {
@@ -219,7 +195,7 @@ function App() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
-        className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+        className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
       >
         <Motion.article
           variants={summaryCardVariants}
@@ -247,56 +223,6 @@ function App() {
         >
           <h2 className="text-sm font-medium text-gray-600">Balance</h2>
           <p className="mt-1 text-2xl font-bold text-gray-900">{formatCurrency(summary.balance)}</p>
-        </Motion.article>
-        <Motion.article
-          variants={summaryCardVariants}
-          transition={{ duration: 0.28 }}
-          whileHover={{ y: -3, boxShadow: '0 10px 24px rgba(17,24,39,0.12)' }}
-          className="rounded-xl border border-gray-200 bg-gray-50 p-4"
-        >
-          <h2 className="text-sm font-medium text-gray-500">USD to EUR</h2>
-          <AnimatePresence mode="wait">
-            {isExchangeRateLoading && (
-              <Motion.p
-                key="fx-loading"
-                initial={{ opacity: 0, y: -8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2 }}
-                className="mt-1 text-2xl font-bold text-gray-900"
-              >
-                Loading...
-              </Motion.p>
-            )}
-            {isExchangeRateError && (
-              <Motion.p
-                key="fx-error"
-                initial={{ opacity: 0, y: -8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2 }}
-                className="mt-1 text-2xl font-bold text-red-700"
-              >
-                Unavailable
-              </Motion.p>
-            )}
-            {!isExchangeRateLoading && !isExchangeRateError && (
-              <Motion.div
-                key="fx-ready"
-                initial={{ opacity: 0, y: -8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2 }}
-              >
-                <p className="mt-1 text-2xl font-bold text-gray-900">
-                  {Number(exchangeRate.rate).toFixed(4)} EUR
-                </p>
-                <span className="mt-1 inline-block text-xs text-gray-500">
-                  Updated: {exchangeRate.date}
-                </span>
-              </Motion.div>
-            )}
-          </AnimatePresence>
         </Motion.article>
       </Motion.section>
 
